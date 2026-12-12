@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-wanvideostartendframes-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-WanVideoStartEndFrames with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-wanvideostartendframes-offline"
+Upstream = "https://github.com/raindrop313/ComfyUI-WanVideoStartEndFrames"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-WanVideoStartEndFrames (Offline)"
+Icon = ""
