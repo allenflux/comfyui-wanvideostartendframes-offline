@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoStartEndFrames · 接线图册
+# Wan Video Start End Frames · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -16,17 +16,7 @@
 
 工作流标识 `WanVideoSESampler`　·　菜单 `WanVideoStartEndFrame`
 
-```mermaid
-flowchart LR
-    N["Wan Video Sampler(SE)"]
-    A["cfg · FLOAT<br/>force_offload · BOOLEAN<br/>image_embeds · WANVIDIMAGE_EMBEDS<br/>model · WANVIDEOMODEL<br/>另有 6 项"] -->|必填| N
-    B["context_options · WANVIDCONTEXT<br/>denoise_strength · FLOAT<br/>feta_args · FETAARGS<br/>flowedit_args · FLOWEDITARGS<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Video Sampler(SE) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -55,15 +45,7 @@ flowchart LR
 
 工作流标识 `WanVideoSEDecode`　·　菜单 `WanVideoStartEndFrame`
 
-```mermaid
-flowchart LR
-    N["Wan Video SEI Decode"]
-    A["enable_vae_tiling · BOOLEAN<br/>end · IMAGE<br/>samples · LATENT<br/>start · IMAGE<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Video SEI Decode · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,17 +66,7 @@ flowchart LR
 
 工作流标识 `WanVideoSEModelLoader`　·　菜单 `WanVideoStartEndFrame`
 
-```mermaid
-flowchart LR
-    N["WanVideo Model Loader(SE)"]
-    A["base_precision · COMBO<br/>load_device · COMBO<br/>model · COMBO<br/>quantization · COMBO"] -->|必填| N
-    B["attention_mode · COMBO<br/>block_swap_args · BLOCKSWAPARGS<br/>compile_args · WANCOMPILEARGS<br/>lora · WANVIDLORA<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["model · WANVIDEOMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Model Loader(SE) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -115,17 +87,7 @@ flowchart LR
 
 工作流标识 `WanVideoSEImageClipEncode`　·　菜单 `WanVideoStartEndFrame`
 
-```mermaid
-flowchart LR
-    N["WanVideo SEI Clip Encode"]
-    A["clip_vision · CLIP_VISION<br/>end · IMAGE<br/>generation_height · INT<br/>generation_width · INT<br/>另有 3 项"] -->|必填| N
-    B["adjust_resolution · BOOLEAN<br/>clip_embed_strength · FLOAT<br/>end_frame_weight · FLOAT<br/>force_offload · BOOLEAN<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo SEI Clip Encode · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -151,17 +113,7 @@ flowchart LR
 
 工作流标识 `WanVideoSEVAELoader`　·　菜单 `WanVideoStartEndFrame`
 
-```mermaid
-flowchart LR
-    N["WanVideo VAE Loader(SE)"]
-    A["model_name · COMBO"] -->|必填| N
-    B["precision · COMBO"] -->|可选| N
-    N -->|输出| Z["vae · WANVAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo VAE Loader(SE) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

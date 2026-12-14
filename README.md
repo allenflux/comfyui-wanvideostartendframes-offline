@@ -1,25 +1,20 @@
-# WanVideoStartEndFrames
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Wan Video Start End Frames · 在两张关键画面之间生成过渡视频"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 用两张关键画面定义 Wan 视频的起点和终点。按模型与 VAE 加载、首尾图像编码、采样、解码的顺序连接，生成两幅画面之间的过渡。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["加载视频模型和解码器"] --> B["编码起点与终点图像"] --> C["采样生成过渡片段"] --> D["解码检查首尾画面"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![加载视频模型和解码器 → 编码起点与终点图像 → 采样生成过渡片段 → 解码检查首尾画面](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.6**　·　**5** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-wanvideostartendframes-offline@1.0.6 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-wanvideostartendframes-offline@1.0.6 --mode local --n
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -40,6 +35,10 @@ comfy node install comfyui-wanvideostartendframes-offline@1.0.6 --mode local --n
 | [WanVideo Model Loader(SE)](docs-cn/ports-01.md#node-3) | `WanVideoSEModelLoader` | 4 / 5 | `WANVIDEOMODEL` |
 | [WanVideo SEI Clip Encode](docs-cn/ports-01.md#node-4) | `WanVideoSEImageClipEncode` | 7 / 7 | `WANVIDIMAGE_EMBEDS` |
 | [WanVideo VAE Loader(SE)](docs-cn/ports-01.md#node-5) | `WanVideoSEVAELoader` | 1 / 1 | `WANVAE` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
