@@ -1,48 +1,71 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Wan Video Start End Frames · 在两张关键画面之间生成过渡视频"></h1>
+# Wan Video Start End Frames
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用两张关键画面定义 Wan 视频的起点和终点。按模型与 VAE 加载、首尾图像编码、采样、解码的顺序连接，生成两幅画面之间的过渡。
+## 简介
 
-## 使用示例
+用两张关键画面定义 Wan 视频的起点和终点。
 
-![加载视频模型和解码器 → 编码起点与终点图像 → 采样生成过渡片段 → 解码检查首尾画面](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 独立配置模型量化方式和 VAE 精度
+- 首尾图像支持 CLIP 编码，可指定生成帧数
+- 支持分块处理 VAE 编解码任务
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [WanVideo Model Loader(SE)](docs-cn/ports-01.md#node-3) · `attention_mode`  
+  `sdpa` · `flash_attn_2` · `flash_attn_3` · `sageattn` · `spargeattn` · `spargeattn_tune`
+- [WanVideo Model Loader(SE)](docs-cn/ports-01.md#node-3) · `base_precision`  
+  `fp32` · `bf16` · `fp16` · `fp16_fast`
+- [Wan Video Sampler(SE)](docs-cn/ports-01.md#node-1) · `scheduler`  
+  `unipc` · `dpm++` · `dpm++_sde` · `euler`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 5 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>在两张图片之间生成过渡</summary>
+
+相关节点　[WanVideo Model Loader(SE)](docs-cn/ports-01.md#node-3) · [WanVideo SEI Clip Encode](docs-cn/ports-01.md#node-4) · [Wan Video Sampler(SE)](docs-cn/ports-01.md#node-1) · [Wan Video SEI Decode](docs-cn/ports-01.md#node-2)
+
+![在两张图片之间生成过渡](docs-cn/art/workflow.svg)
+
+![WanVideo Model Loader(SE) 接线图](docs-cn/art/node-003.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [WanVideo Model Loader(SE)](docs-cn/ports-01.md#node-3)。
+
+载入视频模型和解码器，将两张图片编码为起止画面条件。先生成一段较短的过渡，检查首尾画面的构图与色彩，再调整中间帧数。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.6**　·　**5** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-wanvideostartendframes-offline@1.0.6 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Wan Video Sampler(SE)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `WanVideo SEI Clip Encode`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Wan Video Sampler(SE)](docs-cn/ports-01.md#node-1) | `WanVideoSESampler` | 10 / 7 | `LATENT` |
-| [Wan Video SEI Decode](docs-cn/ports-01.md#node-2) | `WanVideoSEDecode` | 9 / 0 | `IMAGE` |
-| [WanVideo Model Loader(SE)](docs-cn/ports-01.md#node-3) | `WanVideoSEModelLoader` | 4 / 5 | `WANVIDEOMODEL` |
-| [WanVideo SEI Clip Encode](docs-cn/ports-01.md#node-4) | `WanVideoSEImageClipEncode` | 7 / 7 | `WANVIDIMAGE_EMBEDS` |
-| [WanVideo VAE Loader(SE)](docs-cn/ports-01.md#node-5) | `WanVideoSEVAELoader` | 1 / 1 | `WANVAE` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
